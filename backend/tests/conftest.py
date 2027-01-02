@@ -1,6 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
 import pytest
+import rest_framework.throttling  # noqa: F401  # import before freezegun freezes time: SimpleRateThrottle captures time.time when the module is imported
 from apps.bookings.infrastructure.models import Customer
 from apps.businesses.infrastructure.models import Business
 from apps.catalog.infrastructure.models import Service, Staff

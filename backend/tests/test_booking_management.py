@@ -30,6 +30,7 @@ from apps.scheduling.infrastructure.repositories import (
     DjangoTimeOffRepository,
     DjangoWorkingHoursRepository,
 )
+from freezegun import freeze_time
 
 STARTS_AT = datetime(2026, 11, 2, 6, 15, tzinfo=UTC)
 
@@ -279,6 +280,7 @@ def test_container_builds_management_service() -> None:
     assert isinstance(build_management_service(), BookingManagementService)
 
 
+@freeze_time("2026-10-24T08:00:00Z")
 def test_downloads_a_calendar_invite(
     api_client,
     business: Business,
